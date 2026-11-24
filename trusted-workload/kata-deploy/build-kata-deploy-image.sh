@@ -64,6 +64,15 @@ if [ ! -d "${EDGE_MICROVISOR_SRC}" ]; then
 	popd 
 fi
 
+TRUSTED_VM_DIR="$(realpath "${BUILD_DIR}/../../trusted-vm")"
+THIRD_PARTY_SRC_TAR="${TRUSTED_VM_DIR}/build/trusted-vm-third-party-src.tar.gz"
+if [ ! -f "${THIRD_PARTY_SRC_TAR}" ]; then
+    echo "ERROR: Trusted VM third-party source archive not found: ${THIRD_PARTY_SRC_TAR}"
+    exit 1
+fi
+mkdir -p "${BUILD_DIR}/out"
+cp "${THIRD_PARTY_SRC_TAR}" "${BUILD_DIR}/out/"
+
 #check if edge microvisor kernel and config file exists
 check_file_exists "${EDGE_MICROVISOR_SRC}/${EDGE_MICROVISOR_KERNEL}"
 check_file_exists "${EDGE_MICROVISOR_SRC}/${EDGE_MICROVISOR_KERNEL_CONFIG}"
