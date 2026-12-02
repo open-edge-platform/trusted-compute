@@ -148,6 +148,7 @@ build:
 		printf "✓ Pulled: %s\n" "$(THIRD_PARTY_SRC_EMT_OCI)"; \
 	else \
 		printf "✗ Failed to pull EMT third-party sources: %s\n" "$(THIRD_PARTY_SRC_EMT_OCI)" >&2; \
+		exit 1; \
 	fi
 	ls -lh "$$STAGEDIR/third-party-src"
 

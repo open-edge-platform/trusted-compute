@@ -13,13 +13,14 @@ ARG COPYLEFT_LICENSE_REGEX
 ARG TARBALL_NAME
 
 RUN apt-get update && \
-    apt-get upgrade -y --no-install-recommends && \
     if [ -n "${EXTRA_PACKAGES}" ]; then \
         apt-get install -y --no-install-recommends ${EXTRA_PACKAGES}; \
     fi
 
 COPY --chmod=0755 collect_debian_sources.sh /collect_debian_sources.sh
-RUN OUT_DIR=/out /collect_debian_sources.sh
+RUN COPYLEFT_LICENSE_REGEX="${COPYLEFT_LICENSE_REGEX}" \
+    TARBALL_NAME="${TARBALL_NAME}" \
+    OUT_DIR=/out /collect_debian_sources.sh
 
 FROM scratch AS export
 COPY --from=collector /out/ /

@@ -10,7 +10,7 @@ DOCKER_REPOSITORY  ?= edge-orch/trusted-compute
 DOCKER_REGISTRY    ?= 080137407410.dkr.ecr.us-west-2.amazonaws.com
 DOCKER_IMAGE       ?= ${DOCKER_REGISTRY}/${DOCKER_REPOSITORY}/${DOCKER_IMAGE_NAME}:${VERSION}
 # EMT copyleft SRPM tarball emitted by the trusted-vm build that this image embeds
-THIRD_PARTY_SRC_TAR  := $(realpath $(CURDIR)/../../trusted-vm)/build/trusted-vm-third-party-src.tar.gz
+THIRD_PARTY_SRC_TAR  := $(CURDIR)/out/trusted-vm-third-party-src.tar.gz
 THIRD_PARTY_SRC_REPO ?= ${DOCKER_REPOSITORY}/${DOCKER_IMAGE_NAME}/third-party-src
 THIRD_PARTY_SRC_OCI  ?= ${DOCKER_REGISTRY}/${THIRD_PARTY_SRC_REPO}:${VERSION}
 

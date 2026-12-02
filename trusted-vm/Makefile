@@ -53,7 +53,7 @@ build-microvisor-image:
 build-tvm-image: build-tvm-agent
 	@# Help: Runs build Trusted VM image (also emits build/trusted-vm-third-party-src.tar.gz)
 	sudo true  # Prompt for password once
-	sudo EDGE_MICROVISOR_BRANCH=$(EDGE_MICROVISOR_BRANCH) bash $(MAKEFILE_DIR)/tvm_image_build.sh
+	sudo EDGE_MICROVISOR_BRANCH="$(EDGE_MICROVISOR_BRANCH)" EMT_SRPM_URL="$(EMT_SRPM_URL)" COPYLEFT_LICENSE_REGEX="$(COPYLEFT_LICENSE_REGEX)" bash "$(MAKEFILE_DIR)/tvm_image_build.sh"
 
 build-tvm-agent:
 	@# Help: Runs build trusted VM agent
