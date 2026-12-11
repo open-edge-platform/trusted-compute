@@ -3,7 +3,7 @@ module github.com/open-edge-platform/trusted-compute/attestation-manager/src
 go 1.27.4
 
 require (
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/open-edge-platform/infra-managers/attestationstatus v0.10.5
 	google.golang.org/grpc v1.85.0
 	k8s.io/apimachinery v0.37.3
