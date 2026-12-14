@@ -19,7 +19,7 @@ EDGE_MICROVISOR_BUILT_CONFIG=$(EDGE_MICROVISOR_SRC_DIR)/out/images/trusted-compu
 # Image features: TCVM_CONFIG holds the saved selection
 TCVM_CONFIG?=$(MAKEFILE_DIR).tcvm.config
 TCVM_RESOLVED_CONFIG=$(BUILD_DIR)/tcvm.config
-TCVM_CONFIG_TOOL=bash $(MAKEFILE_DIR)tcvm_config.sh --config $(TCVM_CONFIG)
+TCVM_CONFIG_TOOL=bash "$(MAKEFILE_DIR)tcvm_config.sh" --config "$(TCVM_CONFIG)"
 
 KATA_CONTAINERS_SRC=https://github.com/kata-containers/kata-containers.git
 KATA_CONTAINERS_TAG?=$(shell yq '.kata-containers.version' $(MAKEFILE_DIR)../trusted-workload/kata-deploy/version.yaml)
