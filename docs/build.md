@@ -28,7 +28,7 @@ Install these tools:
 | Tool | Used by |
 | --- | --- |
 | `git`, `make`, `build-essential`, `curl`, `tar` | All steps |
-| Docker Engine (`docker.io` or Docker CE) | All steps |
+| Docker Engine (`docker.io` or Docker CE) | All steps. The build user must be able to run `docker` without `sudo` (for example, through membership in the root-equivalent `docker` group) |
 | [`yq` v4](https://github.com/mikefarah/yq) (Mike Farah) | All steps. `trusted-vm` refuses to start without it |
 | `whiptail` or `dialog` | `make menuconfig` only |
 | Go 1.21 or later | Local Attestation Manager image only |
