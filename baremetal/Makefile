@@ -136,7 +136,7 @@ build:
 				sudo docker tag "$$local_image" "$$image"; \
 			fi; \
 			if sudo docker image inspect "$$image" > /dev/null 2>&1; then \
-				sudo docker save -o "$$tar_file" "$$image"; \
+				sudo docker save "$$image" > "$$tar_file"; \
 				printf "✓ Exported local image: %s\n" "$$tar_file"; \
 				continue; \
 			fi; \
