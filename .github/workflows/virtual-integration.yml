@@ -617,7 +617,7 @@ jobs:
           echo "Installing VM and TPM prerequisites..."
           sudo apt-get update -qq
           sudo apt-get install -y \
-            qemu-system-x86-64 \
+            qemu-system-x86 \
             ovmf \
             libvirt-daemon-system \
             libvirt-clients \
