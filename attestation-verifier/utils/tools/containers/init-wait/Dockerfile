@@ -7,6 +7,7 @@ COPY init-wait/entrypoint.sh /entrypoint.sh
 
 # Install curl
 RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
     apt-get install -y --no-install-recommends curl && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*

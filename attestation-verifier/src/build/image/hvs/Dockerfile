@@ -8,6 +8,11 @@ LABEL org.label-schema.name="Host Verification Service" \
       org.label-schema.license="BSD-3-Clause" \
       org.label-schema.url="https://github.com/open-edge-platform/trusted-compute"
 
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY cmd/hvs/hvs /usr/bin/hvs
 COPY build/linux/hvs/*.pem /tmp/
 COPY build/linux/hvs/schema /tmp/schema

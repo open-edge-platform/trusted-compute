@@ -37,6 +37,7 @@ COPY --from=kubectl --chmod=0755 /bin/kubectl /usr/local/bin/kubectl
 
 RUN set -eux; \
     apt-get update && \
+    apt-get -yq upgrade --no-install-recommends && \
     apt-get -yq install --no-install-recommends ca-certificates curl && \
     mkdir -p /secrets && touch /.container-env && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
