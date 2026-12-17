@@ -9,7 +9,7 @@
 
 OUT_DIR := $(shell pwd)/out
 
-DEBIAN_BASE_IMAGE      ?= debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+DEBIAN_BASE_IMAGE      ?= debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 # Union of packages apt-get installed by the Debian-based runtime images in this repo
 DEBIAN_EXTRA_PACKAGES  ?= ca-certificates curl libtss2-esys-3.0.2-0t64
 DEBIAN_TARBALL_NAME    ?= debian-trixie-third-party-src.tar.gz
