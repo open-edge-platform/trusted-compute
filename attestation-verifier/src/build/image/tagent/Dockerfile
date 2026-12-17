@@ -1,7 +1,7 @@
 # Copyright (C) 2025 Intel Corporation
 # SPDX-License-Identifier: BSD-3-Clause
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
 LABEL org.label-schema.name="Trustagent Agent" \
     org.label-schema.vendor="Intel Corporation" \
@@ -9,6 +9,7 @@ LABEL org.label-schema.name="Trustagent Agent" \
     org.label-schema.url="https://github.com/open-edge-platform/trusted-compute"
 
 RUN apt-get update -y && \
+    apt-get upgrade -y --no-install-recommends && \
     apt-get install -y --no-install-recommends libtss2-esys-3.0.2-0t64 && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
