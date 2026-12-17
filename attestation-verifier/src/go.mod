@@ -32,7 +32,7 @@ require (
 	github.com/vmware/govmomi v0.56.2
 	github.com/xeipuuv/gojsonschema v1.2.0
 	golang.org/x/crypto v0.60.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	golang.org/x/sync v0.25.0
 	gopkg.in/yaml.v3 v3.0.1
 	gorm.io/driver/postgres v1.6.3
