@@ -213,20 +213,25 @@ jobs:
 
           YQ_VERSION="v4.44.6"
           HELM_VERSION="v3.16.4"
+          ORAS_VERSION="1.5.0"
 
           arch="$(uname -m)"
           case "$arch" in
             x86_64)
               yq_arch="amd64"
               helm_arch="amd64"
+              oras_arch="amd64"
               yq_sha256="0c2b24e645b57d8e7c0566d18643a6d4f5580feeea3878127354a46f2a1e4598"
               helm_sha256="fc307327959aa38ed8f9f7e66d45492bb022a66c3e5da6063958254b9767d179"
+              oras_sha256="a3f9600ede822fa0eacc1160cb27243c1253f62cf2ddada7bebe203c551e6bb6"
               ;;
             aarch64|arm64)
               yq_arch="arm64"
               helm_arch="arm64"
+              oras_arch="arm64"
               yq_sha256="9477ac3cc447b6c083986129e35af8122eb2b938fe55c9c3e40436fb966e5813"
               helm_sha256="d3f8f15b3d9ec8c8678fbf3280c3e5902efabe5912e2f9fcf29107efbc8ead69"
+              oras_sha256="26a0cc897d9237b828c997b767d096798cdb46184183e20765d623edaf3eba95"
               ;;
             *)
               echo "Unsupported architecture: $arch"
@@ -249,6 +254,17 @@ jobs:
             sudo mv "/tmp/linux-${helm_arch}/helm" /usr/local/bin/helm
             rm -rf "$helm_tgz" "/tmp/linux-${helm_arch}"
           fi
+
+          if ! command -v oras >/dev/null 2>&1; then
+            oras_tgz="/tmp/oras_${ORAS_VERSION}_linux_${oras_arch}.tar.gz"
+            curl -fsSL "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_${oras_arch}.tar.gz" -o "$oras_tgz"
+            echo "${oras_sha256}  ${oras_tgz}" | sha256sum -c -
+            mkdir -p /tmp/oras-install
+            tar -C /tmp/oras-install -xzf "$oras_tgz" oras
+            sudo mv /tmp/oras-install/oras /usr/local/bin/oras
+            rm -rf "$oras_tgz" /tmp/oras-install
+          fi
+          oras version
 
           echo "Building Trusted Compute installation package..."
           make -C baremetal build \
@@ -616,7 +632,7 @@ jobs:
           echo "Installing VM and TPM prerequisites..."
           sudo apt-get update -qq
           sudo apt-get install -y \
-            qemu-system-x86-64 \
+            qemu-system-x86 \
             ovmf \
             libvirt-daemon-system \
             libvirt-clients \

@@ -5,7 +5,7 @@
 
 # Variables
 BUILD_DIR := $(shell pwd)/build
-export GOTOOLCHAIN := go1.27.4
+export GOTOOLCHAIN := go1.27.5
 MAKEFILE_DIR := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
 $(if $(shell command -v yq 2>/dev/null),,$(error ERROR: yq command not found. Please install yq))
 
@@ -51,9 +51,9 @@ build-microvisor-image:
 	cd $(EDGE_MICROVISOR_SRC_DIR)/toolkit && sudo -E make image CONFIG_FILE=./imageconfigs/trusted-compute-os.json -j$$(nproc) REBUILD_TOOLS=y REBUILD_PACKAGES=n
 
 build-tvm-image: build-tvm-agent
-	@# Help: Runs build Trusted VM image
+	@# Help: Runs build Trusted VM image (also emits build/trusted-vm-third-party-src.tar.gz)
 	sudo true  # Prompt for password once
-	sudo bash $(MAKEFILE_DIR)/tvm_image_build.sh
+	sudo EDGE_MICROVISOR_BRANCH="$(EDGE_MICROVISOR_BRANCH)" EMT_SRPM_URL="$(EMT_SRPM_URL)" COPYLEFT_LICENSE_REGEX="$(COPYLEFT_LICENSE_REGEX)" bash "$(MAKEFILE_DIR)/tvm_image_build.sh"
 
 build-tvm-agent:
 	@# Help: Runs build trusted VM agent
